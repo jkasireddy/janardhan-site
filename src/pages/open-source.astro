@@ -1,0 +1,124 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Open Source — Janardhan Reddy Kasireddy"
+  description="Open-source contributions by Janardhan Reddy Kasireddy across data engineering, Apache Iceberg, CDC, and related technologies."
+>
+  <header class="article-head">
+    <div class="eyebrow">Open Source</div>
+
+    <h1>Contributing upstream, learning in public.</h1>
+
+    <p class="description">
+      I contribute targeted fixes, regression tests, and implementation work
+      to open-source data systems while learning from maintainers and the
+      engineering decisions behind mature projects.
+    </p>
+  </header>
+
+  <section class="section">
+    <h2>Current contributions</h2>
+
+    <div class="work-grid">
+
+      <article class="work-card">
+        <div class="status">OPEN · PR #3810</div>
+
+        <h3>PyIceberg — nested field statistics</h3>
+
+        <p>
+          PyIceberg previously restricted full statistics collection for nested
+          primitive fields, preventing lower and upper bounds from being collected
+          for those fields.
+        </p>
+
+        <p>
+          My contribution adds support for nested-field statistics and implements
+          <code>write.metadata.metrics.max-inferred-column-defaults</code>,
+          following the behavior of the Apache Iceberg Java implementation.
+        </p>
+
+        <p>
+          The change includes regression coverage for nested structs, lists,
+          maps, inferred limits, explicit column overrides, and edge cases.
+        </p>
+
+        <p style="margin-top:.9rem">
+          <a href="https://github.com/apache/iceberg-python/issues/2699">
+            Issue #2699
+          </a>
+          ·
+          <a href="https://github.com/apache/iceberg-python/pull/3810">
+            View PR #3810 →
+          </a>
+        </p>
+      </article>
+
+      <article class="work-card">
+        <div class="status">OPEN · PR #705</div>
+
+        <h3>dlt verified-sources — PostgreSQL replication</h3>
+
+        <p>
+          The PostgreSQL replication source defined optional dictionary fields
+          with tuple defaults, allowing <code>(None,)</code> to flow into code
+          expecting dictionary-like values.
+        </p>
+
+        <p>
+          My contribution corrects those defaults to <code>None</code> and adds
+          a focused regression test that captures the original failure condition.
+        </p>
+
+        <p style="margin-top:.9rem">
+          <a href="https://github.com/dlt-hub/verified-sources/issues/700">
+            Issue #700
+          </a>
+          ·
+          <a href="https://github.com/dlt-hub/verified-sources/pull/705">
+            View PR #705 →
+          </a>
+        </p>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="section" style="margin-top:3rem">
+    <h2>How I contribute</h2>
+
+    <div class="prose">
+      <p>
+        I try to begin with a concrete failure mode or missing behavior,
+        understand the existing implementation and project conventions,
+        and keep the resulting change as focused as possible.
+      </p>
+
+      <p>
+        I prefer contributions that include regression tests and explain the
+        intended semantics clearly enough that a future contributor can
+        understand why the behavior exists.
+      </p>
+
+      <p>
+        When a project has implementations in multiple languages or an existing
+        specification, I also look for established behavior before introducing
+        a new interpretation.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" style="margin-top:3rem">
+    <h2>GitHub</h2>
+
+    <div class="prose">
+      <p>
+        You can follow my current contributions, pull requests, and engineering
+        work on <a href="https://github.com/jkasireddy">GitHub →</a>
+      </p>
+    </div>
+  </section>
+
+</BaseLayout>

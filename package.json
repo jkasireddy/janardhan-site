@@ -1,0 +1,19 @@
+{
+  "name": "janardhan-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/rss": "latest",
+    "@astrojs/sitemap": "^3.7.3",
+    "astro": "7.1.3"
+  },
+  "optionalDependencies": {
+    "@bruits/satteri-darwin-arm64": "npm:null@*"
+  }
+}

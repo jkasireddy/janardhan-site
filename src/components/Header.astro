@@ -1,0 +1,26 @@
+---
+const path = Astro.url.pathname;
+---
+<header class="site-header">
+  <div class="shell nav">
+    <a class="brand" href="/">JRK</a>
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="/writing/" aria-current={path.startsWith('/writing') ? 'page' : undefined}>Writing</a>
+      <a href="/open-source/" aria-current={path.startsWith('/open-source') ? 'page' : undefined}>Open Source</a>
+      <a href="/about/" aria-current={path.startsWith('/about') ? 'page' : undefined}>About</a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle color theme">Theme</button>
+    </nav>
+  </div>
+</header>
+
+<script is:inline>
+  const root = document.documentElement;
+  const saved = localStorage.getItem('theme');
+  const preferred = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  root.dataset.theme = saved || preferred;
+  document.getElementById('theme-toggle')?.addEventListener('click', () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    localStorage.setItem('theme', next);
+  });
+</script>

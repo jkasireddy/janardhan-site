@@ -1,0 +1,65 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from '../components/PostCard.astro';
+
+const posts = (await getCollection('blog'))
+  .filter((post) => !post.data.draft)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const latest = posts.slice(0, 3);
+---
+<BaseLayout>
+  <section class="hero">
+    <div class="eyebrow">Data Engineering · Cloud Systems · Open Source · Transportation Safety</div>
+    <h1>Janardhan Reddy Kasireddy</h1>
+    <p>
+      I design and write about reliable data systems—distributed processing, change data capture,
+      data quality, cloud architecture, open-source technologies, and transportation safety analytics.
+    </p>
+    <div class="hero-actions">
+      <a class="button primary" href="/writing/">Explore my writing</a>
+      <a class="button" href="/about/">About me</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>Writing</h2>
+      <a href="/writing/">All articles →</a>
+    </div>
+    <div class="post-list">
+      {latest.map((post) => <PostCard post={post} />)}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>Open source</h2>
+      <a href="/open-source/">Details →</a>
+    </div>
+    <div class="work-grid">
+      <article class="work-card">
+        <div class="status">OPEN PR</div>
+        <h3>Apache PyIceberg</h3>
+        <p>Nested field statistics and inferred metrics limits in the Python implementation of Apache Iceberg.</p>
+        <p style="margin-top:.75rem"><a href="https://github.com/apache/iceberg-python/pull/3810">View PR #3810 →</a></p>
+      </article>
+      <article class="work-card">
+        <div class="status">OPEN PR</div>
+        <h3>dlt verified sources</h3>
+        <p>Regression fix for optional defaults in the PostgreSQL replication source.</p>
+        <p style="margin-top:.75rem"><a href="https://github.com/dlt-hub/verified-sources/pull/705">View PR #705 →</a></p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><h2>About</h2></div>
+    <p style="color:var(--muted);max-width:65ch">
+      I am a data engineer focused on reliable cloud data systems, distributed processing, and trustworthy analytics.
+      I use this site to publish technical essays, architecture lessons, open-source work, and ideas at the intersection
+      of data engineering, transportation, and public safety.
+    </p>
+    <p><a href="/about/">More about me →</a></p>
+  </section>
+</BaseLayout>
