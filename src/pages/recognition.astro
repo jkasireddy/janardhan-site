@@ -1,0 +1,38 @@
+---
+import { recognitionSections } from '../data/recognition';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const title = 'Professional Recognition & Impact';
+const description =
+  'Explore Janardhan Reddy Kasireddy’s data engineering background, open-source contributions, and technical writing on reliable cloud data systems.';
+---
+
+<BaseLayout title={`${title} — Janardhan Reddy Kasireddy`} description={description}>
+  <header class="article-head">
+    <h1>{title}</h1>
+    <p class="description">
+      My professional background, open-source contributions, and writing on reliable data systems.
+    </p>
+  </header>
+
+  {recognitionSections.map(({ id, title, description, entries }) => (
+    <section class="section" aria-labelledby={id}>
+      <h2 id={id}>{title}</h2>
+      <div class="prose">
+        {description && <p>{description}</p>}
+        {entries.length > 0 ? (
+          <ul>
+            {entries.map(({ title, href, description }) => (
+              <li>
+                <a href={href}>{title}</a>
+                {description && <p>{description}</p>}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p>No public entries are listed for this section.</p>
+        )}
+      </div>
+    </section>
+  ))}
+</BaseLayout>
